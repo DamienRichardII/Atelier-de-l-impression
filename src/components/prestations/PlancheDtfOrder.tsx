@@ -6,7 +6,7 @@ import { cart } from "@/lib/cart/store";
 import { eur, usePrices } from "@/lib/cart/usePrices";
 
 const ID = "planche-dtf";
-const SIZE = "30 × 100 cm";
+const SIZE = "30×100 cm";
 const OK = ["image/png", "image/jpeg", "image/webp", "image/svg+xml"];
 
 async function thumb(file: File, size = 160): Promise<string | null> {

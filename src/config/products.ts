@@ -52,7 +52,7 @@ export const products: ProductConfig[] = [
     id: "planche-dtf", hidden: true, family: "Planches DTF", name: "Planche d'impression DTF",
     description: "Planche DTF 30 cm × 1 m, prête à presser.",
     colors: [{ name: "Planche DTF", hex: "#FFFFFF" }],
-    sizes: ["30 × 100 cm"], price: null, priceFrom: 15,
+    sizes: ["30×100 cm"], price: null, priceFrom: 15,
     faces: {},
   },
   {
