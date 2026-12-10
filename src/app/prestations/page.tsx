@@ -5,7 +5,7 @@ import { ArrowRight, BadgeCheck, FileText, Headset, Store } from "lucide-react";
 import { PageHero, CtaBand } from "@/components/PageHero";
 import { services, techniques } from "@/config/prestations";
 import { getCovers } from "@/lib/content/data";
-import { site } from "@/config/site";
+import { PlancheDtfOrder } from "@/components/prestations/PlancheDtfOrder";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/prestations" },
@@ -78,12 +78,9 @@ async function Content() {
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/60">Également à la vente</p>
             <h2 id="planches-dtf" className="mt-3 text-3xl font-semibold tracking-tight">Planches d&apos;impression DTF</h2>
-            <p className="mt-3 max-w-xl text-white/70">Planches DTF 30 cm × 1 m, prêtes à presser, disponibles directement à l&apos;atelier.</p>
+            <p className="mt-3 max-w-xl text-white/70">Planches DTF 30 cm × 1 m, prêtes à presser. Envoyez votre fichier, payez en ligne et retirez votre commande à l&apos;atelier.</p>
           </div>
-          <div className="flex flex-col items-start gap-4 sm:items-end">
-            <p className="text-4xl font-semibold">15 € <span className="text-base font-normal text-white/60">la planche</span></p>
-            <a href={site.whatsapp.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center rounded-xl bg-white px-7 text-sm font-semibold uppercase tracking-wider text-black transition hover:bg-white/90">Commander sur WhatsApp</a>
-          </div>
+          <PlancheDtfOrder />
         </div>
       </section>
 

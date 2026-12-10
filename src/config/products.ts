@@ -26,6 +26,8 @@ export interface ProductConfig {
   cover?: string;
   /** Zoom max cohérent avec la résolution réelle des photos (au-delà : pixellisation). */
   maxZoom?: number;
+  /** Produit vendu hors simulateur (ex. planche DTF) : absent du simulateur et de la grille d'accueil. */
+  hidden?: boolean;
   price: number | null;
   /** Prix « à partir de » (€ TTC indicatif) communiqué par le client. Le prix payé est celui de la base de données. */
   priceFrom?: number;
@@ -46,6 +48,13 @@ export const formatPriceFrom = (n: number) =>
   `À partir de ${new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR", minimumFractionDigits: 0, maximumFractionDigits: 2 }).format(n)}`;
 
 export const products: ProductConfig[] = [
+  {
+    id: "planche-dtf", hidden: true, family: "Planches DTF", name: "Planche d'impression DTF",
+    description: "Planche DTF 30 cm × 1 m, prête à presser.",
+    colors: [{ name: "Planche DTF", hex: "#FFFFFF" }],
+    sizes: ["30 × 100 cm"], price: null, priceFrom: 15,
+    faces: {},
+  },
   {
     id: "t-shirt", cover: "Rouge", family: "T-shirts", name: "T-shirt Unisex",
     description: "T-shirt col rond lycra, manches courtes, 190-200 g/m².",

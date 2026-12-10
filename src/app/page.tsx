@@ -22,7 +22,7 @@ const faq = [
 export const metadata = { alternates: { canonical: "/" } };
 
 async function ProductGrid() {
-  const products = await getProducts();
+  const products = (await getProducts()).filter((p) => !p.hidden);
   return (
     <div className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-4">
       {products.map((p) => (
