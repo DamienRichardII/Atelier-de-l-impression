@@ -5,6 +5,7 @@ import { ArrowRight, BadgeCheck, FileText, Headset, Store } from "lucide-react";
 import { PageHero, CtaBand } from "@/components/PageHero";
 import { services, techniques } from "@/config/prestations";
 import { getCovers } from "@/lib/content/data";
+import { AdhesifOrder } from "@/components/prestations/AdhesifOrder";
 import { PlancheDtfOrder } from "@/components/prestations/PlancheDtfOrder";
 
 export const metadata: Metadata = {
@@ -82,6 +83,10 @@ async function Content() {
           </div>
           <PlancheDtfOrder />
         </div>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6" aria-labelledby="adhesif">
+        <div className="card p-8 sm:p-12"><AdhesifOrder /></div>
       </section>
 
       <CtaBand title="Besoin d'un projet sur mesure ?" text="Décrivez-nous votre besoin, notre équipe vous accompagne de A à Z." />

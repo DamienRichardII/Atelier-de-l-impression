@@ -1,4 +1,5 @@
 import type { ProductConfig } from "@/config/products";
+import { tierCents } from "@/lib/cart/tiers";
 
 export interface PriceRow { id: string; price_cents: number; price_both_cents?: number | null }
 export interface PricedLine {
@@ -27,7 +28,7 @@ export function priceCart(
     }
     const qty = Object.values(sizes).reduce((a, b) => a + b, 0);
     if (qty < 1 || qty > 1000) return { ok: false, error: "Quantité invalide." };
-    const unit = it.sides === 2 && (row.price_both_cents ?? 0) > 0 ? (row.price_both_cents as number) : row.price_cents;
+    const unit = tierCents(it.productId, qty) ?? (it.sides === 2 && (row.price_both_cents ?? 0) > 0 ? (row.price_both_cents as number) : row.price_cents);
     lines.push({ productId: it.productId, name: cfg.name, color: it.color, sizes, qty, unit_cents: unit, line_cents: unit * qty, assetsId: it.assetsId, sides: it.sides });
   }
   const total_cents = lines.reduce((a, l) => a + l.line_cents, 0);

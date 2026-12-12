@@ -24,7 +24,7 @@ export function Cart() {
     );
   }
   const payable = items.every((i) => prices[i.productId] > 0);
-  const unit = (i: (typeof items)[number]) => unitPrice(pr, i.productId, i.sides ?? 1);
+  const unit = (i: (typeof items)[number]) => unitPrice(pr, i.productId, i.sides ?? 1, itemQty(i));
   const total = items.reduce((a, i) => a + unit(i) * itemQty(i), 0);
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
@@ -56,7 +56,7 @@ export function Cart() {
             <div className="min-w-0 flex-1">
               <p className="font-medium">{i.productName} — {i.color}</p>
               <p className="mt-1 text-sm text-muted">{Object.entries(i.sizes).map(([s, n]) => `${s} × ${n}`).join(" · ")}</p>
-              <p className="mt-1 text-sm">{itemQty(i)} pièce(s) · {(i.sides ?? 1) === 2 ? "recto-verso" : "recto"}{prices[i.productId] ? <> · {eur(unit(i))} la pièce · <strong>{eur(unit(i) * itemQty(i))}</strong></> : null}</p>
+              <p className="mt-1 text-sm">{i.productId === "adhesif-monomere" ? `${itemQty(i)} m²` : `${itemQty(i)} pièce(s) · ${(i.sides ?? 1) === 2 ? "recto-verso" : "recto"}`}{prices[i.productId] ? <> · {eur(unit(i))} {i.productId === "adhesif-monomere" ? "HT le m²" : "la pièce"} · <strong>{eur(unit(i) * itemQty(i))}</strong></> : null}</p>
               {i.hasLogo && <p className="mt-1 text-xs text-muted">Logo et aperçu joints</p>}
             </div>
             <button className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-line" aria-label="Retirer du panier" onClick={() => cart.remove(i.id)}><Trash2 size={16} /></button>

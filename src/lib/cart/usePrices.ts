@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import { tierCents } from "@/lib/cart/tiers";
 
 type State = { ready: boolean; enabled: boolean; prices: Record<string, number>; pricesBoth: Record<string, number> };
 /** Prix d'affichage uniquement : le serveur les relit en base au moment du paiement. */
@@ -14,7 +15,10 @@ export function usePrices() {
   return state;
 }
 /** Prix à la pièce : « recto » (1 face personnalisée) ou « recto-verso » (2 faces ou plus). Sans tarif recto-verso, le prix recto s'applique. */
-export function unitPrice(s: Pick<State, "prices" | "pricesBoth">, productId: string, sides: number) {
+export function unitPrice(s: Pick<State, "prices" | "pricesBoth">, productId: string, sides: number, qty = 1) {
+  if (!(s.prices[productId] > 0)) return 0; // produit non disponible à l'achat
+  const tier = tierCents(productId, qty);
+  if (tier !== null) return tier;
   const one = s.prices[productId] ?? 0;
   return sides >= 2 ? (s.pricesBoth[productId] || one) : one;
 }

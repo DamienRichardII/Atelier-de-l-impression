@@ -49,6 +49,13 @@ export const formatPriceFrom = (n: number) =>
 
 export const products: ProductConfig[] = [
   {
+    id: "adhesif-monomere", hidden: true, family: "Adhésifs", name: "Adhésif monomère imprimé, lamination mate",
+    description: "Adhésif monomère imprimé avec lamination mate, sans pose. Tarif dégressif au m².",
+    colors: [{ name: "Lamination mate", hex: "#FFFFFF" }],
+    sizes: ["m²"], price: null, priceFrom: 17,
+    faces: {},
+  },
+  {
     id: "planche-dtf", hidden: true, family: "Planches DTF", name: "Planche d'impression DTF",
     description: "Planche DTF 30 cm × 1 m, prête à presser.",
     colors: [{ name: "Planche DTF", hex: "#FFFFFF" }],
