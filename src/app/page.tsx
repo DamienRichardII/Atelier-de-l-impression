@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Hero } from "@/components/home/Hero";
 import { Clients } from "@/components/home/Clients";
+import { QuoteBlock } from "@/components/home/QuoteBlock";
 import { BlackFridayBanner } from "@/components/home/BlackFridayBanner";
 import { Suspense } from "react";
 import { defaultColor, formatPriceFrom } from "@/config/products";
@@ -54,6 +55,7 @@ export default function Home() {
   return (
     <>
       <Hero />
+      <QuoteBlock />
       <BlackFridayBanner />
       <Clients />
 
